@@ -7,7 +7,7 @@
 # Adjust documented machine paths, such as browser-download-directory, per machine.
 #:schema https://developers.openai.com/codex/config-schema.json
 
-model = "gpt-6-astra"
+model = "gpt-6.2-astra"
 model_reasoning_effort = "ultra"
 
 file_opener = "vscode"  # To enable clickable VS Code line citations
@@ -24,6 +24,12 @@ network_access = true
 
 [analytics]
 enabled = false
+
+[agents]
+max_depth = 2
+max_threads = 10
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "ultra"
 
 [desktop]
 ambient-suggestions-enabled = false
