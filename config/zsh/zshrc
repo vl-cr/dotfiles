@@ -12,6 +12,11 @@ source $ZDOTDIR/vi-mode
 
 # CLIs evals
 eval "$(atuin init zsh --disable-ctrl-r)"
+bindkey -M vicmd '^[[B' atuin-search-vicmd
+bindkey -M viins '^[[B' atuin-search-viins
+bindkey -M vicmd '^[OB' atuin-search-vicmd
+bindkey -M viins '^[OB' atuin-search-viins
+bindkey -M vicmd 'j' atuin-search-vicmd
 eval "$(sheldon source)"
 
 # Enter Zellij Welcome layout on Ghostty startup
