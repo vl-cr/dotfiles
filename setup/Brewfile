@@ -8,7 +8,7 @@ brew "gcc"
 brew "git"
 brew "go"
 brew "go-task"
-brew "node@22", link: true
+brew "node@24", link: true
 brew "pnpm"
 brew "python@3.14", link: true
 brew "tree-sitter-cli"
