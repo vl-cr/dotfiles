@@ -3,3 +3,4 @@
 openai/skills --skill openai-docs
 tyom/skills --skill explain-diff --skill explainer
 DietrichGebert/ponytail --skill ponytail --skill ponytail-review --skill ponytail-audit
+GoogleChrome/modern-web-guidance --skill modern-web-guidance
