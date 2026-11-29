@@ -32,7 +32,7 @@ _fzf_comprun() {
         cd) fzf --preview "eza --tree --color=always {} | head -200" --preview-window=65% "$@" ;;
         export|unset) fzf --preview 'echo "$(printenv {1})"' --preview-window=65% "$@" ;;
         ssh) fzf --preview "dig {}" "$@" --preview-window=65% ;;
-        *) fzf --preview "bat --style=numbers --line-range :500 {}" --preview-window=65% "$@" ;;
+        *) fzf --preview "bat -n --line-range :500 {}" --preview-window=65% "$@" ;;
     esac
 }
 
