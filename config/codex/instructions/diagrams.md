@@ -49,7 +49,7 @@ d2 --sketch --layout=elk --pad=24 --bundle=true \
 | Documentation or Codex preview | Bundled SVG |
 | Static presentation image | PNG; start with `--scale=2` and inspect at target size |
 | Short, silent workflow loop | GIF from an export path verified to preserve every required motion type |
-| Longer animation or playback controls | H.264 MP4 using available capture tools and FFmpeg |
+| Longer animation or playback controls | H.264 MP4 exported directly with D2 and FFmpeg |
 | Presenter-controlled progression | One rendered image per D2 board |
 | Quick, lower-fidelity slides | D2-generated PPTX |
 | Interactive exploration | An available interactive visualisation |
@@ -68,9 +68,10 @@ Do not assume animated SVG will play in Codex's file preview or import reliably 
 ## Animation export
 
 - Decide what moves, what it means and when it starts and stops. Stabilise the layout before adding motion.
-- `--animate-interval` controls board transitions; `style.animated: true` animates SVG/CSS connections. Verify each motion type in use. Bundling, rasterisation and imports may discard motion.
+- For a multi-board tour, set the minimum time per board in the entry diagram, for example `vars.d2-config.animate-interval: 1500` (milliseconds). This keeps the storyboard timestamps and the export timing in sync. Use `--animate-duration` for the transition time and `style.animated: true` for motion along connections.
+- For MP4, use D2’s native export. It requires `ffmpeg` on `PATH`, version 5.1 or later, with the `libx264` encoder. To set the interval on the command line, run `d2 --sketch --animate-interval=1500 flow.d2 flow.mp4`.
 - Looping static PNGs freezes animated arrows, even if an overlaid spinner still moves. Use an export path verified to preserve every required motion type.
-- If GIF or video export loses SVG motion: run the SVG in a local capture engine → advance every relevant animation timeline → capture at the target size and frame rate → encode with FFmpeg. Synchronise independently timed assets when deterministic capture is needed. Use reproducible composition for movement D2 cannot express.
+- If GIF or video export loses required SVG motion, run the SVG in a local capture engine → advance every relevant animation timeline → capture at the target size and frame rate → encode with FFmpeg. Synchronise independently timed assets when deterministic capture is needed. Use reproducible composition for movement D2 cannot express.
 - For GIF or video: render to a temporary path → check successful exit, non-empty output, dimensions, duration, frame count and GIF looping → inspect representative frames and transitions → replace the final artefact only after validation.
 - Compare the same region across different animation phases for each requested motion type, including arrow paths. Frame count or a moving spinner alone cannot prove that the arrows move.
 
@@ -82,7 +83,7 @@ Inspect every rendered diagram at its intended display size. Check:
 - Complete assets with correct proportions, readable labels, clear contrast and no clipping or overlaps. Do not rely on colour alone to convey meaning.
 - Correct aspect ratio, dimensions and safe area; balanced spacing, clear routing and enough raster resolution.
 - For sequences, stable positions and correct visibility. Standalone frames must match their sequence counterparts, and static fallbacks must match their declared state.
-- For animation, readable pacing and every intended movement in the delivered file.
+- For an animated tour, run `d2 storyboard flow.d2 storyboard.png` → inspect the timestamped frames for board order and label visibility → run `d2 lint --motion flow.d2` to flag timing and readability issues → play the exported animation to verify pacing and movement.
 
 Check command exit status as well as appearance. If SVG cannot be inspected, render a PNG verification copy. After edits, rebuild affected outputs. For progressive work, rebuild all implemented frames after shared-source or layout changes → compare consecutive frames or an overlay/contact sheet → inspect the current complete sequence before delivery. Equal canvas dimensions do not guarantee stable positions.
 
