@@ -6,7 +6,6 @@ return {
         local lint = require("lint")
 
         lint.linters_by_ft = {
-            python = { "mypy" }, -- Ruff diagnostics come from its language server.
             sh = { "shellcheck" },
             bash = { "shellcheck" },
         }
