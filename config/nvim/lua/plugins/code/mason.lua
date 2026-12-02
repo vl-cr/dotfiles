@@ -27,7 +27,7 @@ return {
             -- List of servers for mason to install
             ensure_installed = {
                 "ruff",
-                "pyright",
+                "ty",
                 "gopls", -- Go (official)
                 "lua_ls", -- Lua
                 "taplo", -- TOML
@@ -38,7 +38,6 @@ return {
             ensure_installed = {
                 "shellcheck", -- Bash lint
                 "shfmt", -- Bash format
-                "mypy",
                 "prettier", -- Prettier formatter
                 "stylua", -- Lua formatter
             },
