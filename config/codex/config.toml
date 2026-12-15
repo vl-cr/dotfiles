@@ -32,6 +32,7 @@ default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "ultra"
 
 [desktop]
+composer-spell-check = true
 ambient-suggestions-enabled = false
 localeOverride = "en-US"
 conversationDetailMode = "STEPS_COMMANDS"
