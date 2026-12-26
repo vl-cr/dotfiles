@@ -9,3 +9,4 @@ cask "obsidian" if OS.mac?
 # cask "podman-desktop" if OS.mac?
 cask "topnotch" if OS.mac?
 cask "visual-studio-code" if OS.mac?
+cask "vlc" if OS.mac?
