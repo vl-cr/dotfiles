@@ -3,6 +3,7 @@ gui:
   switchTabsWithPanelJumpKeys: true
   # Whether to add a "/" root item in the file tree
   showRootItemInFileTree: false
+  separateStagedAndUnstagedFiles: false
   # Use Catppuccin Mocha with blue accent
   # https://github.com/catppuccin/lazygit/blob/main/themes/mocha/blue.yml
   theme:
